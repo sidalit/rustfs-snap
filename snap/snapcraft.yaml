@@ -101,6 +101,7 @@ parts:
       - libssl-dev
       - lld
       - protobuf-compiler
+      - libprotobuf-dev
       - flatbuffers-compiler
       - python3
     override-build: |
