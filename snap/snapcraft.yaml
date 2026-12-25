@@ -5,36 +5,39 @@ title: RustFS
 icon: snap/gui/rustfs.png
 summary: S3-compatible, high-performance object storage
 description: |
-  RustFS is an open-source object storage server compatible with the
-  Amazon S3 API. It supports versioning, object lock, encryption,
-  lifecycle rules, replication, erasure coding and a web console, and can
-  migrate data from other S3-compatible services such as MinIO and Ceph.
+  RustFS is an open-source object storage server compatible with the Amazon S3
+  API. It supports versioning, object lock, encryption, lifecycle rules,
+  replication, erasure coding and a web console, and can migrate data from
+  other S3-compatible services such as MinIO and Ceph.
 
   **Getting started**
 
-  The service starts right after installation. It listens on
-  127.0.0.1:9000 (S3 API) and 127.0.0.1:9001 (web console) and stores data
-  in /var/snap/rustfs/common/data. Random credentials are generated at
-  installation:
+  The service starts after installation. The S3 API listens on
+  `http://127.0.0.1:9000`, and the web console is at
+  `http://127.0.0.1:9001/rustfs/console/`. Sign in with the credentials
+  generated for this machine:
 
      sudo cat /var/snap/rustfs/common/credentials/access-key
      sudo cat /var/snap/rustfs/common/credentials/secret-key
+
+  **Settings**
 
   To open it to your network:
 
      sudo snap set rustfs address=:9000 console-address=:9001
 
-  The web console is at http://127.0.0.1:9001/rustfs/console/.
+  Data is stored in /var/snap/rustfs/common/data.
 
-  **Storage on other drives**
+  **Access**
 
-  To store data on disks mounted under /media or /mnt:
+  To store data on a disk mounted under /media or /mnt, run:
 
      sudo snap connect rustfs:removable-media
      sudo snap set rustfs volumes=/mnt/disk1/rustfs
 
-  For erasure coding across several disks, also run:
+  For erasure coding across several disks, run:
 
+     sudo snap connect rustfs:removable-media
      sudo snap connect rustfs:mount-observe
      sudo snap set rustfs volumes='/mnt/disk{1...4}/rustfs'
 license: Apache-2.0
